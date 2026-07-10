@@ -137,8 +137,8 @@ body {
 
 /* =================== PRINT: clean 1-page PDF =================== */
 @media print {
-  @page { size: A4; margin: 14mm; }
-  body { background: #ffffff !important; color: #000 !important; }
+  @page { size: A4; margin: 11mm; }
+  html, body { background: #ffffff !important; color: #000 !important; font-size: 9.4pt; line-height: 1.32; }
   .no-print { display: none !important; }
   .page {
     max-width: none;
@@ -148,12 +148,24 @@ body {
     border: none !important;
     border-radius: 0;
   }
-  .r-header { border-bottom: 2px solid #000; }
-  .r-header h1 { color: #000; }
+  .r-header { border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
+  .r-header h1 { color: #000; font-size: 1.6rem; }
+  .r-title { margin-top: 2px; }
+  .r-contact { font-size: 0.78rem; }
+  .r-contact li { margin-bottom: 1px; }
   .r-title, .r-section h2, .r-skills li::before { color: #000 !important; }
   .r-summary, .r-bullets, .r-skills, .r-org, .r-dates, .r-contact a, .r-entry-head h3 {
     color: #1a1a1a !important;
   }
+  .r-section { margin-bottom: 10px; }
+  .r-section h2 { margin-bottom: 6px; font-size: 0.85rem; letter-spacing: 1.5px; }
+  .r-summary { font-size: 0.9rem; }
+  .r-entry { margin-bottom: 8px; }
+  .r-entry-head h3 { font-size: 0.92rem; }
+  .r-bullets { font-size: 0.86rem; }
+  .r-bullets li { margin-bottom: 1px; }
+  .r-two-col { gap: 20px; }
   .r-header { border-color: #000; }
+  .r-entry, .r-section { page-break-inside: avoid; }
   a { color: #000 !important; text-decoration: none; }
 }

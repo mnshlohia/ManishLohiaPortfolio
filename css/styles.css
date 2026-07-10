@@ -386,6 +386,14 @@ a { color: inherit; text-decoration: none; }
   font-style: italic;
 }
 
+/* Private project cards */
+.project-card.is-private { border-style: dashed; }
+.tag-private {
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--card-border);
+}
+
 /* ---------------- Footer ---------------- */
 .site-footer {
   margin-top: 40px;

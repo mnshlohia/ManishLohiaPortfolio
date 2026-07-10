@@ -1,5 +1,9 @@
 # Manish Lohia — Developer Portfolio
 
+### 🌐 Live site: **https://mnshlohia.github.io/ManishLohiaPortfolio/**
+
+> Deployed and live via GitHub Pages (served from the `main` branch).
+
 A premium, developer-first portfolio website with a rich dark-mode aesthetic, a reactive
 HTML5 canvas background, glassmorphism cards, smooth animations, and a print-ready résumé.
 Built with **vanilla HTML, CSS & JavaScript** — no build step, no dependencies.
