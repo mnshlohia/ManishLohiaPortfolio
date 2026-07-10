@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manish Lohia — Developer Portfolio</title>
+  <meta name="description" content="Manish Lohia — full-stack developer. Premium dark-mode portfolio with interactive canvas background." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F0F11'/><text x='50' y='68' font-size='54' font-family='Arial' font-weight='bold' fill='%2310B981' text-anchor='middle'>M</text></svg>" />
+</head>
+<body>
+  <!-- Reactive background canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">ML<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="resume.html">Résumé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="hero-left">
+        <!-- CONTENT: name + title -->
+        <p class="eyebrow">Full-Stack Developer</p>
+        <h1 class="hero-name">Manish&nbsp;Lohia</h1>
+        <p class="hero-tagline">
+          I build performant, elegant applications — from pixel-precise
+          front-ends to resilient back-end systems.
+        </p>
+
+        <!-- Pulsing status indicator -->
+        <div class="status" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Status: <strong>Active</strong> · Optimized</span>
+        </div>
+
+        <!-- CONTENT: contact grid (phone / LinkedIn are placeholders) -->
+        <ul class="contact-grid">
+          <li>
+            <span class="contact-label">Phone</span>
+            <a class="contact-value" href="tel:+910000000000">+91 00000 00000</a>
+          </li>
+          <li>
+            <span class="contact-label">Email</span>
+            <a class="contact-value" href="mailto:mnshlohia@gmail.com">mnshlohia@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <a class="contact-value" href="https://linkedin.com/in/manishlohia" target="_blank" rel="noopener">/in/manishlohia</a>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a class="contact-value" href="https://github.com/mnshlohia" target="_blank" rel="noopener">/mnshlohia</a>
+          </li>
+        </ul>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work">View Work</a>
+          <a class="btn btn-ghost" href="resume.html">Résumé</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- Circular avatar: initials gradient placeholder; drop a real <img> in later -->
+        <div class="avatar" role="img" aria-label="Manish Lohia">
+          <span class="avatar-initials">ML</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight sheet: 4-column stats -->
+    <!-- CONTENT: highlight stats -->
+    <section class="stats-sheet" aria-label="Highlights">
+      <div class="stat-card">
+        <span class="stat-value">6<span class="stat-unit">+</span></span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">40<span class="stat-unit">+</span></span>
+        <span class="stat-label">Apps Shipped</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">99.9<span class="stat-unit">%</span></span>
+        <span class="stat-label">Uptime</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">1M<span class="stat-unit">+</span></span>
+        <span class="stat-label">Users Served</span>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="work">
+      <!-- Personal projects -->
+      <div class="section-head">
+        <h2>Personal Projects</h2>
+        <p class="section-sub">Things I build for myself, for fun, and for the craft.</p>
+      </div>
+      <!-- CONTENT: personal projects -->
+      <div class="card-grid">
+        <article class="project-card">
+          <div class="project-top">
+            <h3>Portfolio Engine</h3>
+            <span class="tag">Web</span>
+          </div>
+          <p>A zero-build, canvas-driven portfolio template with reactive backgrounds and print-ready résumé.</p>
+          <a class="project-link" href="https://github.com/mnshlohia" target="_blank" rel="noopener">View →</a>
+        </article>
+        <article class="project-card">
+          <div class="project-top">
+            <h3>DevUtils CLI</h3>
+            <span class="tag">Tooling</span>
+          </div>
+          <p>A collection of small command-line utilities that speed up everyday development chores.</p>
+          <a class="project-link" href="https://github.com/mnshlohia" target="_blank" rel="noopener">View →</a>
+        </article>
+        <article class="project-card">
+          <div class="project-top">
+            <h3>Habit Tracker</h3>
+            <span class="tag">Mobile</span>
+          </div>
+          <p>A minimal offline-first habit tracker focused on streaks, reminders, and clean data export.</p>
+          <a class="project-link" href="https://github.com/mnshlohia" target="_blank" rel="noopener">View →</a>
+        </article>
+      </div>
+
+      <!-- Enterprise projects -->
+      <div class="section-head">
+        <h2>Enterprise Projects</h2>
+        <p class="section-sub">Production systems built with teams, at scale.</p>
+      </div>
+      <!-- CONTENT: enterprise projects -->
+      <div class="card-grid">
+        <article class="project-card">
+          <div class="project-top">
+            <h3>Payments Platform</h3>
+            <span class="tag">Fintech</span>
+          </div>
+          <p>High-throughput payment orchestration handling millions of transactions with 99.9% uptime.</p>
+          <span class="project-meta">Confidential</span>
+        </article>
+        <article class="project-card">
+          <div class="project-top">
+            <h3>Analytics Dashboard</h3>
+            <span class="tag">SaaS</span>
+          </div>
+          <p>Real-time analytics suite with streaming pipelines and sub-second query rendering.</p>
+          <span class="project-meta">Confidential</span>
+        </article>
+        <article class="project-card">
+          <div class="project-top">
+            <h3>Logistics Suite</h3>
+            <span class="tag">Enterprise</span>
+          </div>
+          <p>Fleet + inventory management platform serving nationwide operations across web and mobile.</p>
+          <span class="project-meta">Confidential</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year"></span> Manish Lohia. Built with vanilla HTML, CSS &amp; JS.</p>
+      <div class="footer-links">
+        <a href="mailto:mnshlohia@gmail.com">Email</a>
+        <a href="https://github.com/mnshlohia" target="_blank" rel="noopener">GitHub</a>
+        <a href="resume.html">Résumé</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/canvas.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

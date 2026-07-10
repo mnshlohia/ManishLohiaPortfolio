@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manish Lohia — Résumé</title>
+  <meta name="description" content="Résumé of Manish Lohia — Full-Stack Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+  <!-- Screen-only toolbar -->
+  <div class="toolbar no-print">
+    <a class="tb-link" href="index.html">← Back to portfolio</a>
+    <button class="tb-btn" onclick="window.print()">⭳ Download PDF</button>
+  </div>
+
+  <main class="page" id="resume">
+    <header class="r-header">
+      <div>
+        <!-- CONTENT: name + title -->
+        <h1>Manish Lohia</h1>
+        <p class="r-title">Full-Stack Developer</p>
+      </div>
+      <!-- CONTENT: contact (phone / LinkedIn placeholders) -->
+      <ul class="r-contact">
+        <li><a href="mailto:mnshlohia@gmail.com">mnshlohia@gmail.com</a></li>
+        <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+        <li><a href="https://linkedin.com/in/manishlohia">linkedin.com/in/manishlohia</a></li>
+        <li><a href="https://github.com/mnshlohia">github.com/mnshlohia</a></li>
+      </ul>
+    </header>
+
+    <section class="r-section">
+      <h2>Summary</h2>
+      <p class="r-summary">
+        <!-- CONTENT: summary -->
+        Full-stack developer with 6+ years building performant, reliable applications
+        across web and mobile. Comfortable owning features end-to-end — from UI and API
+        design to deployment and observability — with a focus on clean architecture and
+        measurable performance gains.
+      </p>
+    </section>
+
+    <section class="r-section">
+      <h2>Experience</h2>
+
+      <!-- CONTENT: experience entries -->
+      <article class="r-entry">
+        <div class="r-entry-head">
+          <h3>Senior Software Engineer</h3>
+          <span class="r-dates">2022 — Present</span>
+        </div>
+        <p class="r-org">Company Name · City</p>
+        <ul class="r-bullets">
+          <li>Led development of high-throughput services handling 1M+ users with 99.9% uptime.</li>
+          <li>Cut key page load times by ~40% through rendering and query optimizations.</li>
+          <li>Mentored engineers and established front-end and API code standards.</li>
+        </ul>
+      </article>
+
+      <article class="r-entry">
+        <div class="r-entry-head">
+          <h3>Software Engineer</h3>
+          <span class="r-dates">2019 — 2022</span>
+        </div>
+        <p class="r-org">Company Name · City</p>
+        <ul class="r-bullets">
+          <li>Shipped 40+ features across web and mobile products used in production.</li>
+          <li>Built reusable component libraries and internal tooling that sped up delivery.</li>
+          <li>Owned CI/CD pipelines and improved release reliability.</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="r-two-col">
+      <section class="r-section">
+        <h2>Skills</h2>
+        <!-- CONTENT: skills -->
+        <ul class="r-skills">
+          <li>JavaScript / TypeScript</li>
+          <li>React · Node.js</li>
+          <li>Python</li>
+          <li>SQL / NoSQL</li>
+          <li>REST &amp; GraphQL APIs</li>
+          <li>Docker · CI/CD</li>
+          <li>Cloud (AWS / GCP)</li>
+        </ul>
+      </section>
+
+      <section class="r-section">
+        <h2>Education</h2>
+        <!-- CONTENT: education -->
+        <article class="r-entry">
+          <div class="r-entry-head">
+            <h3>B.E. / B.Tech, Computer Science</h3>
+            <span class="r-dates">2015 — 2019</span>
+          </div>
+          <p class="r-org">University Name</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
