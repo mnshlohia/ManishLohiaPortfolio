@@ -1,40 +1,63 @@
 /* =========================================================
-   Résumé styles — dark on screen, clean 1-page on print
+   Résumé viewer — thin wrapper that embeds the exact PDF
    ========================================================= */
 :root {
   --accent: #10B981;
-  --ink: #1a1a1a;
-  --dim: #555;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-display: 'Outfit', var(--font-sans);
+  --bg: #F7F7F8;
+  --panel: #FFFFFF;
+  --text: #0F0F11;
+  --text-dim: #52525B;
+  --border: rgba(0, 0, 0, 0.08);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  --bg: #0F0F11;
+  --panel: #16161A;
+  --text: #F4F4F5;
+  --text-dim: #A1A1AA;
+  --border: rgba(255, 255, 255, 0.08);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #0F0F11;
-  color: #F4F4F5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Screen toolbar */
 .toolbar {
   position: sticky;
   top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 20px;
-  background: rgba(15, 15, 17, 0.9);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
 }
-.tb-link { color: #A1A1AA; text-decoration: none; font-size: 0.9rem; }
+.tb-link { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; }
 .tb-link:hover { color: var(--accent); }
+.tb-actions { display: flex; align-items: center; gap: 12px; }
+.tb-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.05rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.tb-toggle:hover { border-color: var(--accent); }
 .tb-btn {
   border: 1px solid var(--accent);
   background: var(--accent);
@@ -44,128 +67,34 @@ body {
   padding: 9px 18px;
   border-radius: 10px;
   cursor: pointer;
+  text-decoration: none;
 }
 .tb-btn:hover { filter: brightness(1.05); }
 
-/* Page sheet */
-.page {
-  max-width: 820px;
-  margin: 28px auto;
-  padding: 44px 48px;
-  background: #16161A;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
-}
-
-.r-header {
+.pdf-wrap {
+  flex: 1;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 16px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-.r-header h1 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 2rem;
-  margin: 0;
-  letter-spacing: -0.5px;
-}
-.r-title { margin: 4px 0 0; color: var(--accent); font-weight: 600; }
-.r-contact {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  text-align: right;
-  font-size: 0.85rem;
-}
-.r-contact li { margin-bottom: 3px; }
-.r-contact a { color: #A1A1AA; text-decoration: none; }
-
-.r-section { margin-bottom: 20px; }
-.r-section h2 {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 10px;
-}
-.r-summary { margin: 0; color: #D4D4D8; }
-
-.r-entry { margin-bottom: 14px; }
-.r-entry-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  flex-direction: column;
+  padding: 16px;
   gap: 12px;
 }
-.r-entry-head h3 { font-size: 1rem; font-weight: 600; margin: 0; }
-.r-dates { color: #A1A1AA; font-size: 0.82rem; white-space: nowrap; }
-.r-org { margin: 2px 0 6px; color: #A1A1AA; font-size: 0.88rem; }
-.r-bullets { margin: 0; padding-left: 18px; color: #D4D4D8; font-size: 0.9rem; }
-.r-bullets li { margin-bottom: 3px; }
-
-.r-two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+.pdf-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 80vh;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
 }
-.r-skills {
-  list-style: none;
+.pdf-fallback {
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 16px;
+  text-align: center;
+  color: var(--text-dim);
   font-size: 0.9rem;
-  color: #D4D4D8;
 }
-.r-skills li::before { content: "▪ "; color: var(--accent); }
+.pdf-fallback a { color: var(--accent); text-decoration: none; }
 
-/* Mobile */
 @media (max-width: 640px) {
-  .page { margin: 14px; padding: 26px 22px; }
-  .r-header { flex-direction: column; }
-  .r-contact { text-align: left; }
-  .r-two-col { grid-template-columns: 1fr; gap: 12px; }
-  .r-skills { grid-template-columns: 1fr; }
-}
-
-/* =================== PRINT: clean 1-page PDF =================== */
-@media print {
-  @page { size: A4; margin: 11mm; }
-  html, body { background: #ffffff !important; color: #000 !important; font-size: 9.4pt; line-height: 1.32; }
-  .no-print { display: none !important; }
-  .page {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    background: #ffffff !important;
-    border: none !important;
-    border-radius: 0;
-  }
-  .r-header { border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
-  .r-header h1 { color: #000; font-size: 1.6rem; }
-  .r-title { margin-top: 2px; }
-  .r-contact { font-size: 0.78rem; }
-  .r-contact li { margin-bottom: 1px; }
-  .r-title, .r-section h2, .r-skills li::before { color: #000 !important; }
-  .r-summary, .r-bullets, .r-skills, .r-org, .r-dates, .r-contact a, .r-entry-head h3 {
-    color: #1a1a1a !important;
-  }
-  .r-section { margin-bottom: 10px; }
-  .r-section h2 { margin-bottom: 6px; font-size: 0.85rem; letter-spacing: 1.5px; }
-  .r-summary { font-size: 0.9rem; }
-  .r-entry { margin-bottom: 8px; }
-  .r-entry-head h3 { font-size: 0.92rem; }
-  .r-bullets { font-size: 0.86rem; }
-  .r-bullets li { margin-bottom: 1px; }
-  .r-two-col { gap: 20px; }
-  .r-header { border-color: #000; }
-  .r-entry, .r-section { page-break-inside: avoid; }
-  a { color: #000 !important; text-decoration: none; }
+  .toolbar { padding: 10px 14px; }
+  .pdf-wrap { padding: 10px; }
 }

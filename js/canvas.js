@@ -101,7 +101,9 @@
     ctx.fillStyle = 'rgba(16, 185, 129, ' + c.alpha + ')';
     ctx.fill();
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+    ctx.strokeStyle = document.documentElement.dataset.theme === 'dark'
+      ? 'rgba(255, 255, 255, 0.035)'
+      : 'rgba(16, 185, 129, 0.12)';
     ctx.stroke();
   }
 
